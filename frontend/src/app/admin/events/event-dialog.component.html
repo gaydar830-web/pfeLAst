@@ -1,0 +1,92 @@
+<h2 mat-dialog-title>{{ (data.id ? 'ADMIN.EDIT_EVENT' : 'ADMIN.ADD_EVENT') | translate }}</h2>
+<mat-dialog-content class="dialog-content">
+    <form [formGroup]="form">
+        <div class="row">
+            <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'ADMIN.EVENTS.NAME' | translate }}</mat-label>
+                <i matPrefix class="bi bi-calendar-event input-icon"></i>
+                <input matInput formControlName="nom" [placeholder]="'NAV.EVENTS' | translate">
+                <mat-error *ngIf="form.get('nom')?.hasError('required')">{{ 'ADMIN.EVENTS.NAME_REQUIRED' | translate }}</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'ADMIN.EVENTS.LOCATION' | translate }}</mat-label>
+                <i matPrefix class="bi bi-geo-alt input-icon"></i>
+                <input matInput formControlName="lieu" [placeholder]="'HOME.HERO.MOROCCO' | translate">
+                <mat-error *ngIf="form.get('lieu')?.hasError('required')">{{ 'ADMIN.EVENTS.LOCATION_REQUIRED' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="row">
+            <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'ADMIN.EVENTS.START_DATE' | translate }}</mat-label>
+                <input matInput [matDatepicker]="startPicker" formControlName="dateDebut">
+                <mat-datepicker-toggle matIconSuffix [for]="startPicker">
+                    <i matDatepickerToggleIcon class="bi bi-calendar-check"></i>
+                </mat-datepicker-toggle>
+                <mat-datepicker #startPicker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'ADMIN.EVENTS.END_DATE' | translate }}</mat-label>
+                <input matInput [matDatepicker]="endPicker" formControlName="dateFin">
+                <mat-datepicker-toggle matIconSuffix [for]="endPicker">
+                    <i matDatepickerToggleIcon class="bi bi-calendar-x"></i>
+                </mat-datepicker-toggle>
+                <mat-datepicker #endPicker></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <div class="upload-section">
+            <label>{{ 'ADMIN.EVENTS.EVENT_IMAGE' | translate }}</label>
+            <div class="file-upload-wrapper">
+                <button type="button" mat-stroked-button (click)="fileInput.click()" [disabled]="isUploading">
+                    <i class="bi bi-cloud-upload-fill"></i> {{ isUploading ? ('ADMIN.EVENTS.UPLOADING' | translate) : ('ADMIN.EVENTS.CHOOSE_IMAGE' | translate) }}
+                </button>
+                <input #fileInput type="file" (change)="onFileSelected($event)" style="display: none" accept="image/*">
+            </div>
+
+            <div class="image-preview" *ngIf="form.get('imageUrl')?.value">
+                <img [src]="form.get('imageUrl')?.value" class="preview-img">
+            </div>
+        </div>
+
+        <!-- Fallback if upload fails or manual entry needed -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'ADMIN.EVENTS.IMAGE_URL_MANUAL' | translate }}</mat-label>
+            <i matPrefix class="bi bi-link-45deg input-icon"></i>
+            <input matInput formControlName="imageUrl">
+        </mat-form-field>
+
+        <div class="row">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'ADMIN.EVENTS.EVENT_TYPE' | translate }}</mat-label>
+                <i matPrefix class="bi bi-tag input-icon"></i>
+                <mat-select formControlName="eventType">
+                    <mat-option *ngFor="let type of eventTypes" [value]="type">
+                        {{ type | titlecase }}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="form.get('eventType')?.hasError('required')">{{ 'ADMIN.EVENTS.TYPE_REQUIRED' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'ADMIN.EVENT_DESC' | translate }}</mat-label>
+            <textarea matInput formControlName="description" rows="3"></textarea>
+            <mat-error *ngIf="form.get('description')?.hasError('required')">{{ 'ADMIN.DESC_REQUIRED' | translate }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'ADMIN.EVENTS.HISTORY' | translate }}</mat-label>
+            <i matPrefix class="bi bi-book-half input-icon"></i>
+            <textarea matInput formControlName="historique" rows="4" [placeholder]="'ADMIN.EVENTS.HISTORY_PLACEHOLDER' | translate"></textarea>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>{{ 'COMMON.CANCEL' | translate }}</button>
+    <button mat-raised-button color="primary" (click)="save()" [disabled]="form.invalid">
+        <i class="bi bi-check-lg"></i> {{ (data.id ? 'ADMIN.UPDATE' : 'ADMIN.CREATE') | translate }}
+    </button>
+</mat-dialog-actions>

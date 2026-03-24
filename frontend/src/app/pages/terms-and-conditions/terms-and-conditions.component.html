@@ -1,0 +1,66 @@
+<div class="terms-wrapper fade-in">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <mat-card class="terms-card p-0">
+                    <!-- Header -->
+                    <div class="terms-header">
+                        <div class="header-overlay">
+                            <h1 class="display-text mb-2">{{ 'LEGAL.TANDC_TITLE' | translate }}</h1>
+                            <p class="opacity-75">{{ 'LEGAL.LAST_UPDATED' | translate }}: {{ currentDate | date:'longDate' }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="terms-body p-4 p-md-5">
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION1_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION1_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION2_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION2_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION3_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION3_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION4_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION4_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION5_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION5_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION6_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION6_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION7_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION7_DESC' | translate }}</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="section-title">{{ 'LEGAL.TANDC.SECTION8_TITLE' | translate }}</h2>
+                            <p>{{ 'LEGAL.TANDC.SECTION8_DESC' | translate }}</p>
+                        </section>
+                        
+                        <div class="text-center mt-5">
+                            <button mat-stroked-button color="primary" routerLink="/auth/register" class="rounded-pill px-4">
+                                <i class="bi bi-arrow-left me-2"></i> {{ 'AUTH.BACK_TO_SIGNUP' | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>

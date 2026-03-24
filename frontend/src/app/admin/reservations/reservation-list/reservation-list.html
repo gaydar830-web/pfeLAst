@@ -1,0 +1,99 @@
+<div class="admin-page-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1 fw-bold text-dark">{{ 'ADMIN.PENDING_RESERVATIONS' | translate }}</h4>
+            <p class="text-muted mb-0 small">{{ 'ADMIN.RESERVATIONS_DESC' | translate }}</p>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <mat-card class="mat-elevation-z2 rounded-4 overflow-hidden">
+        <div class="table-container">
+            <table mat-table [dataSource]="dataSource" matSort class="w-100">
+
+                <ng-container matColumnDef="offerName">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'ADMIN.OFFER_NAME' | translate }} </th>
+                    <td mat-cell *matCellDef="let element" class="fw-medium">
+                        {{ element.offer?.name || ('ADMIN.UNKNOWN_OFFER' | translate) }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="userName">
+                    <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.USER' | translate }} </th>
+                    <td mat-cell *matCellDef="let element">
+                        <i class="bi bi-person-fill text-muted me-1"></i>
+                        {{ getUserName(element.userId) }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="dates">
+                    <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.DATE' | translate }} </th>
+                    <td mat-cell *matCellDef="let element" class="small">
+                        <ng-container *ngIf="element.startDate || element.endDate; else none">
+                            {{ element.startDate | date:'shortDate' }} <br>
+                            <span class="text-muted" *ngIf="element.endDate">{{ 'COMMON.TO' | translate }} {{ element.endDate | date:'shortDate'
+                                }}</span>
+                        </ng-container>
+                        <ng-template #none>
+                            <span class="text-muted fst-italic">{{ 'COMMON.N_A' | translate }}</span>
+                        </ng-template>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="quantity">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'ADMIN.QTY_GUESTS' | translate }} </th>
+                    <td mat-cell *matCellDef="let element">
+                        {{ element.quantity || 1 }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="totalPrice">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'COMMON.TOTAL' | translate }} </th>
+                    <td mat-cell *matCellDef="let element" class="fw-bold text-primary">
+                        {{ element.totalPrice | currency:'MAD':'symbol':'1.0-0' }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'COMMON.STATUS' | translate }} </th>
+                    <td mat-cell *matCellDef="let element">
+                        <span class="badge rounded-pill" [ngClass]="{
+                                'bg-warning text-dark': element.status === 'PENDING',
+                                'bg-success': element.status === 'APPROVED',
+                                'bg-danger': element.status === 'REJECTED' || element.status === 'CANCELLED'
+                              }">
+                            {{ ('COMMON.' + element.status) | translate }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef class="text-end"> {{ 'COMMON.ACTIONS' | translate }} </th>
+                    <td mat-cell *matCellDef="let element" class="text-end">
+                        <button mat-stroked-button color="primary" class="me-2 btn-sm rounded-pill"
+                            *ngIf="element.status === 'PENDING'" (click)="approveReservation(element)">
+                            {{ 'COMMON.APPROVE' | translate }}
+                        </button>
+                        <button mat-stroked-button color="warn" class="btn-sm rounded-pill"
+                            *ngIf="element.status === 'PENDING'" (click)="rejectReservation(element)">
+                            {{ 'COMMON.REJECT' | translate }}
+                        </button>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="bg-light"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="element-row"
+                    [ngClass]="{'bg-light opacity-75': row.status !== 'PENDING'}"></tr>
+
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell text-center py-5 text-muted" colspan="7">
+                        <i class="bi bi-inbox fs-1 d-block mb-2 text-primary opacity-50"></i>
+                        {{ 'ADMIN.NO_RESERVATIONS' | translate }}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons [attr.aria-label]="'FORMS.PAGE_SELECT' | translate"></mat-paginator>
+    </mat-card>
+</div>
